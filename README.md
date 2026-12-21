@@ -17,9 +17,6 @@ opencode-adapt/
 └── evaluate/
     ├── code/         13 个文件，全部逻辑（setup.sh / check.py / runner.py / ...）
     ├── input/        数据集 .jsonl
-    ├── 使用手册.md
-    ├── 安装手册.md
-    └── 提示词.txt     实现说明
 ```
 
 `runtime/`（约 1.0G）和 `output/` 不入库（已 `.gitignore`）：`runtime/` 由 `setup.sh` 生成，也可直接解压 Release 附件；`output/` 运行时生成。
@@ -55,4 +52,3 @@ tar -xzf runtime-slim.tar.gz    # 得到 evaluate/runtime/，解压即用
 
 - 全部配置在 `code/config.json`（模型、代理、search/visit 工具、judge、端口）
 - **密钥不入库**：`config.json` 只保留 `${EVAL_API_KEY:-}`、`${SERPER_API_KEY:-}`、`${JINA_API_KEY:-}` 占位符，运行前通过环境变量注入
-- 详细说明见 `使用手册.md`、`安装手册.md`，设计说明见 `提示词.txt`
