@@ -1,0 +1,119 @@
+{
+  "_comment": "唯一配置文件（opencode 单框架评测版）。路径一律相对 evaluate/ 根目录；key 建议用 ${ENV} 从环境变量注入。改 model.* 换被测模型；judge 固定用 deepseek（移植后同样适用）。预测值 pred 直接取框架原始输出，不做抽取。",
+  "model": {
+    "name": "deepseek-flash",
+    "api_key": "${EVAL_API_KEY:-}",
+    "base_url": "${EVAL_BASE_URL:-https://api.deepseek.com}",
+    "max_output_tokens": 8000,
+    "temperature": 0.0,
+    "request_timeout_s": 900
+  },
+  "network": {
+    "proxy": "${EVAL_PROXY:-http://172.19.135.130:5000}",
+    "no_proxy": "127.0.0.1,localhost,::1"
+  },
+  "runtime": {
+    "python": "runtime/python/bin/python3",
+    "python_version": "3.11.18",
+    "pip_index": "",
+    "npm_registry": "",
+    "python_urls": [
+      "https://registry.npmmirror.com/-/binary/python-build-standalone/20261201/cpython-3.11.18%2B20261201-x86_64-unknown-linux-gnu-install_only.tar.gz",
+      "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-x86_64-unknown-linux-gnu-install_only.tar.gz"
+    ],
+    "node_version": "24.23.0",
+    "node_urls": [
+      "https://registry.npmmirror.com/-/binary/node/v{version}/node-v{version}-linux-x64.tar.xz",
+      "https://nodejs.org/dist/v{version}/node-v{version}-linux-x64.tar.xz"
+    ],
+    "node_dir": "runtime/node",
+    "npm_prefix": "runtime/npm-global",
+    "gateway_port": 8818,
+    "mcp_port": 8820,
+    "mcp_name": "evaltools"
+  },
+  "limits": {
+    "timeout_s": 900,
+    "max_turns": 40,
+    "max_tool_calls": 40,
+    "tool_timeout_s": 200
+  },
+  "paths": {
+    "input_dir": "input",
+    "output_dir": "output",
+    "runtime_dir": "runtime"
+  },
+  "tools": {
+    "search": {
+      "provider": "serper",
+      "endpoint": "https://google.serper.dev/search",
+      "api_key": "${SERPER_API_KEY:-}",
+      "top_k": 10,
+      "country": "en",
+      "timeout_s": 20
+    },
+    "visit": {
+      "backend": "jina",
+      "fallback_local": false,
+      "jina": {
+        "endpoint": "https://r.jina.ai/",
+        "api_key": "${JINA_API_KEY:-}",
+        "proxy": "${JINA_PROXY:-http://172.23.184.86:12450}",
+        "connect_timeout_s": 10,
+        "read_timeout_s": 60,
+        "retries": 3
+      },
+      "fetch_connect_timeout_s": 10,
+      "fetch_timeout_s": 60,
+      "total_timeout_s": 180,
+      "attempts": 3,
+      "max_bytes": 3145728,
+      "max_content_chars": 20000,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+    },
+    "extractor": {
+      "base_url": "",
+      "model": "",
+      "api_key": "",
+      "max_tokens": 3000,
+      "timeout_s": 120,
+      "retries": 2
+    }
+  },
+  "frameworks": {
+    "_comment": "只评测 opencode 一个框架（opencode-ai 1.19.6，V1 配置格式，OpenAI 兼容协议 + HTTP MCP）。",
+    "enabled": [
+      "opencode"
+    ],
+    "opencode": {
+      "bin": "opencode",
+      "package": "opencode-ai@1.19.6",
+      "home": "runtime/home_opencode",
+      "provider_id": "gateway",
+      "gateway_port": 8818,
+      "mcp_port": 8820,
+      "context_window": 131072,
+      "max_tokens_field": "max_tokens",
+      "stream_usage": false,
+      "require_finish_reason": false,
+      "supports_prompt_cache_key": false
+    }
+  },
+  "judge": {
+    "_comment": "裁判模型：固定用 deepseek，判断 pred 是否回答 gold（语义等价即可）；api_key 留空=沿用 model.api_key；proxy 留空=跟随 network.proxy。",
+    "enabled": true,
+    "base_url": "${EVAL_JUDGE_BASE_URL:-https://api.deepseek.com}",
+    "model": "${EVAL_JUDGE_MODEL:-deepseek-flash}",
+    "api_key": "${EVAL_JUDGE_API_KEY:-}",
+    "proxy": "${EVAL_JUDGE_PROXY:-}",
+    "max_output_tokens": 300,
+    "timeout_s": 60,
+    "temperature": 0.0,
+    "attempts": 3
+  },
+  "trace": {
+    "_comment": "把每个条目的框架原始事件流保存到 traces/<item_id>.jsonl，便于审计推理过程；只读旁路，不影响 pred 与判分",
+    "enabled": true,
+    "max_lines": 20000
+  }
+}

@@ -1,0 +1,12 @@
+{"id": "", "variant": "", "question": "", "answer": "", "origin_id": "", "tier": "", "dataset": "", "language": ""}
+
+属性解释：
+“id”：问题编号。
+“variant”：问题生成来源。
+“question”：问题字段。
+“answer”：问题答案。
+“origin_id”：生成question的原始问题的“id”。
+“tier”：尝试次数。
+“dataset”：来自于某个数据集的名称。
+“language”：en/zh，表示中文或者英文。
+所有字段都是string类型。
