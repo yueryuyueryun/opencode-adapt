@@ -25,7 +25,7 @@ opencode-adapt/
 
 ## 快速开始（在 evaluate/ 目录内执行）
 
-**第一步：编辑 `code/config.json`，把 key 与代理直接填进去**（仓库里是占位符，本地填明文的，例如 `"api_key": "sk-xxx"`）：
+**第一步：编辑 `code/config.json`，把 key 与代理直接填进去**（仓库里这些字段是空的或默认值，本地填成你自己的明文，例如 `"api_key": "sk-xxx"`）：
 
 | 字段 | 填什么 |
 |---|---|

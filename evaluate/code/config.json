@@ -1,15 +1,15 @@
 {
-  "_comment": "唯一配置文件（opencode 单框架评测版）。路径一律相对 evaluate/ 根目录；key 建议用 ${ENV} 从环境变量注入。改 model.* 换被测模型；judge 固定用 deepseek（移植后同样适用）。预测值 pred 直接取框架原始输出，不做抽取。",
+  "_comment": "唯一配置文件（opencode 单框架评测版）。路径一律相对 evaluate/ 根目录；key 直接填在本文件对应字段（带 key 的配置不要提交回仓库）。改 model.* 换被测模型；judge 固定用 deepseek（移植后同样适用）。预测值 pred 直接取框架原始输出，不做抽取。",
   "model": {
     "name": "deepseek-flash",
-    "api_key": "${EVAL_API_KEY:-}",
-    "base_url": "${EVAL_BASE_URL:-https://api.deepseek.com}",
+    "api_key": "",
+    "base_url": "https://api.deepseek.com",
     "max_output_tokens": 8000,
     "temperature": 0.0,
     "request_timeout_s": 900
   },
   "network": {
-    "proxy": "${EVAL_PROXY:-http://172.19.135.130:5000}",
+    "proxy": "http://172.19.135.130:5000",
     "no_proxy": "127.0.0.1,localhost,::1"
   },
   "runtime": {
@@ -47,7 +47,7 @@
     "search": {
       "provider": "serper",
       "endpoint": "https://google.serper.dev/search",
-      "api_key": "${SERPER_API_KEY:-}",
+      "api_key": "",
       "top_k": 10,
       "country": "en",
       "timeout_s": 20
@@ -57,8 +57,8 @@
       "fallback_local": false,
       "jina": {
         "endpoint": "https://r.jina.ai/",
-        "api_key": "${JINA_API_KEY:-}",
-        "proxy": "${JINA_PROXY:-http://172.23.184.86:12450}",
+        "api_key": "",
+        "proxy": "http://172.23.184.86:12450",
         "connect_timeout_s": 10,
         "read_timeout_s": 60,
         "retries": 3
@@ -102,10 +102,10 @@
   "judge": {
     "_comment": "裁判模型：固定用 deepseek，判断 pred 是否回答 gold（语义等价即可）；api_key 留空=沿用 model.api_key；proxy 留空=跟随 network.proxy。",
     "enabled": true,
-    "base_url": "${EVAL_JUDGE_BASE_URL:-https://api.deepseek.com}",
-    "model": "${EVAL_JUDGE_MODEL:-deepseek-flash}",
-    "api_key": "${EVAL_JUDGE_API_KEY:-}",
-    "proxy": "${EVAL_JUDGE_PROXY:-}",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "api_key": "",
+    "proxy": "",
     "max_output_tokens": 300,
     "timeout_s": 60,
     "temperature": 0.0,
