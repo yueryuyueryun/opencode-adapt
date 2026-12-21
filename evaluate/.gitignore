@@ -1,4 +1,6 @@
-runtime/
-output/
+runtime/*
+!runtime/README.md
+output/*
+!output/README.md
 __pycache__/
 *.pyc
