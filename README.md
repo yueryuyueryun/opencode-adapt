@@ -46,6 +46,25 @@ opencode-adapt/
 ./runtime/python/bin/python3 code/score.py --run-id demo
 ```
 
+## 运行命令说明
+
+```bash
+./runtime/python/bin/python3 code/runner.py --run-id demo --limit 2
+```
+
+| 部分 | 含义 |
+|---|---|
+| `./runtime/python/bin/python3` | 用 `runtime/` 里的便携 Python 3.11.18 执行（不依赖系统 python，依赖都装在这个 runtime 里） |
+| `code/runner.py` | 评测主程序：读数据集 → opencode 逐条答题（经本地网关调模型、走 MCP 的 search/visit 工具）→ 裁判打分 → 逐条追加写结果 |
+| `--run-id demo` | 本次运行的名字：输出写到 `output/demo/`，同时是断点续跑的键（同一个 run-id 再跑会跳过已成功且 prompt/model 没变的条目，只补没跑的）。**必填，不能为空**（名字随意，如 `r1`、`exp50`） |
+| `--limit 2` | 只跑数据集前 2 条；**可省略**，省略即全量（`--dataset` 默认 `input/example.jsonl`） |
+
+其它可选参数（省略都有默认值）：`--dataset <路径>` 换数据集、`--offset N` 跳过前 N 条、`--only <item_id>` 只跑某一条、`--dry-run` 只列执行计划不实际跑、`--config <路径>` 换配置文件、`--set k=v` 临时覆盖配置项。
+
+跑完在 `output/demo/opencode/` 生成：`all.jsonl`（所有跑完的条目，含 pred、裁判结果、耗时、token、工具调用数，权威记录）、`correct.jsonl`、`error.jsonl`、`traces/<item>.jsonl`（每条的原始事件流）、`config_snapshot.json`（脱敏配置快照）。再执行 `./runtime/python/bin/python3 code/score.py --run-id demo` 生成 `report.md` 汇总报表。
+
+> `code/check.py` 是环境自检（配置、模型、工具、opencode 探针题）；`runner.py` 才是按数据集正式评测。
+
 ## 或者：直接用打包好的 runtime（Release）
 
 不想跑 `setup.sh`（需联网下载安装，约 3–4 分钟）可以直接下 Release 附件 **runtime-slim.tar.gz**（212.7 MB，解压后 `runtime/` 711 MB）：
