@@ -17,6 +17,8 @@ opencode-adapt/
 └── evaluate/
     ├── code/         13 个文件，全部逻辑（setup.sh / check.py / runner.py / ...）
     ├── input/        数据集 .jsonl
+    ├── runtime/      占位 README；实际内容由 setup.sh 或 Release 附件生成
+    └── output/       占位 README；运行产物
 ```
 
 `runtime/`（约 1.0G）和 `output/` 不入库（已 `.gitignore`）：`runtime/` 由 `setup.sh` 生成，也可直接解压 Release 附件；`output/` 运行时生成。
